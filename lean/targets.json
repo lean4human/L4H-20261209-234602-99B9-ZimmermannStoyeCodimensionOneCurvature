@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234602-99B9-ZimmermannStoyeCodimensionOneCurvature",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 4$, let $p=n-1$. On the real Stiefel manifold $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ with the induced Euclidean metric, every orthonormal tangent pair $X,Y$ at any point satisfies\n$$\n-\\tfrac12\\le K_e^{\\mathrm{St}}(X,Y)\\le\\tfrac12.\n$$\nBoth bounds are sharp in each dimension $n$. There is an orthonormal tangent pair attaining $-\\tfrac12$ and one attaining $\\tfrac12$.",
+          "title": "Zimmermann–Stoye Conjecture 1 on Euclidean sectional curvature of codimension-one Stiefel manifolds",
+          "value": "The two optimal constants determine the smallest interval containing all sectional curvatures in the Euclidean codimension-one case."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$，令 $p=n-1$。在赋予诱导欧氏度量的实 Stiefel 流形 $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ 上，任一点的任意一对正交归一切向量 $X,Y$ 都满足\n$$\n-\\tfrac12\\le K_e^{\\mathrm{St}}(X,Y)\\le\\tfrac12.\n$$\n对每个这样的 $n$，两个界都是最优的，且分别存在一对正交归一切向量使截面曲率取到 $-\\tfrac12$ 和 $\\tfrac12$。",
+          "title": "Zimmermann–Stoye 猜想 1：余维一 Stiefel 流形的欧氏截面曲率",
+          "value": "这两个最优常数确定了覆盖余维一欧氏 Stiefel 流形全部截面曲率的最小区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Zimmermann",
+          "Jakob Stoye"
+        ],
+        "locator": "§3.3, p. 17, Conjecture 1 immediately after Theorem 10(6).",
+        "path": "README.md",
+        "prior_credit": "Theorem 10(6) gives the sharp lower bound and the upper estimate 2/3. Section 5 records that Nguyen also expected the sharp upper bound 1/2. The fixed TrureTuring theorem proves the full tangent-block claim, including both endpoints in every stated dimension.",
+        "revision": "cf14cb238377ff3122be99d64270d3cced808216",
+        "sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d"
+      },
+      "state": "preparing",
+      "target_digest": "9a520c86a82f25fc2940eb53783824fc222007d30bfb8b6350af15e2f039530b"
+    }
+  }
 }
