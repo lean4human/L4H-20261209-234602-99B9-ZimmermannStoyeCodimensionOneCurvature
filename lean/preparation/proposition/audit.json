@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension four is included with top size three. The smaller case n = 3 is covered separately by Theorem 10(5).",
+      "clause": "real-codimension-one-domain",
+      "conclusion": "At each allowed dimension the block space gives the full standard-frame tangent space. Orthogonal left multiplication identifies this space isometrically with the tangent space at every other frame.",
+      "definitions": "The real Stiefel locus consists of n by p matrices U with U transpose U equal to I_p. At the standard frame the top tangent block is skew and the bottom block has n minus p rows.",
+      "dependencies": "The Stiefel definition is on page 2. Section 3.3 on pages 14 and 15 gives the tangent blocks and the orthogonal change of frame.",
+      "hypotheses": "Fix p equal to n minus one and use the induced Frobenius metric. The finite indices and real coefficients give the required matrix types, with one bottom row.",
+      "nonvacuity": "The standard frame exists for each p in this range, and the endpoint conjuncts require admissible pairs in each dimension.",
+      "quantifiers": "The natural number n is quantified before the implication 4 ≤ n. The bound then ranges over every four-block tuple of the resulting sizes.",
+      "scope_and_credit": "The codimension and cutoff come from Zimmermann and Stoye’s Conjecture 1. The Lean target uses the finite real block model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero individual blocks are allowed. A zero stacked vector fails its unit equation, and all five conjuncts apply also when p = 3.",
+      "clause": "frobenius-orthonormality",
+      "conclusion": "These five conjuncts characterize tangent membership, unit norm for each vector and mutual orthogonality at the standard frame.",
+      "definitions": "The top blocks are skew. The scoped Frobenius norm and the sum of the two transposed-product traces encode the squared norm and mixed inner product of the stacked vectors.",
+      "dependencies": "Section 3.3 gives the block inner product on page 14 and the orthonormality equations on page 15. Mathlib supplies the scoped Frobenius norm.",
+      "hypotheses": "Both top blocks satisfy A transpose equals minus A. Both squared block-norm sums equal one and the mixed trace sum equals zero.",
+      "nonvacuity": "Taking zero upper blocks and two distinct unit bottom coordinate rows satisfies the predicate because p is at least three.",
+      "quantifiers": "The predicate applies to both tangent vectors in each universal or existential clause. The unit equations are required for each i = 1 and i = 2.",
+      "scope_and_credit": "Zimmermann and Stoye use the induced Euclidean metric in this section. The canonical metric has a different upper-block normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one-row matrices the B₁B₂ transpose and B₂B₁ transpose products are the same scalar inner product. Page 19 drops this zero term.",
+      "clause": "euclidean-block-curvature",
+      "conclusion": "The products and transpose placements agree term by term, including the order B₂ transpose B₁ minus B₁ transpose B₂ inside the last parentheses.",
+      "definitions": "The commutator is A₁A₂ minus A₂A₁. Equation (26) gives the four squared norms with coefficients positive one, positive one half, negative one half and positive one quarter, in order.",
+      "dependencies": "Page 14 gives equation (26), page 15 gives the orthonormality equations and page 19 gives the one-row specialization.",
+      "hypotheses": "The orthonormality predicate makes the pair a basis for the tangent plane. The target specializes the formula to q = 1.",
+      "nonvacuity": "The function evaluates on every admissible pair, including the two orthogonal bottom coordinate rows with zero upper blocks.",
+      "quantifiers": "The function accepts arbitrary blocks of the stated matrix types. Its sectional curvature interpretation applies to orthonormal pairs in the target.",
+      "scope_and_credit": "The source supplies the geometric identity. The Lean target records its explicit real Euclidean block expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both comparisons are weak. Dimension n = 4 is included, and the conjecture starts above the separately proved n = 3 case.",
+      "clause": "universal-curvature-bounds",
+      "conclusion": "Every admissible pair has curvature at least negative one half and at most positive one half. The comparison signs give membership in the closed interval.",
+      "definitions": "Both inequalities use the same real-valued four-term Euclidean sectional curvature from equation (26).",
+      "dependencies": "The block identity and the base-point isometry in section 3.3 supply the correspondence to the geometric assertion.",
+      "hypotheses": "The lower and upper comparisons use the same skew and Frobenius orthonormality conditions and matrix sizes.",
+      "nonvacuity": "The two later existential clauses require admissible pairs for every allowed n and ensure the universal clause has instances.",
+      "quantifiers": "For each n at least four, the first conjunct ranges over both upper blocks and both bottom rows before assuming their orthonormality.",
+      "scope_and_credit": "Conjecture 1 specifies the sharp interval. Theorem 10(6) establishes the sharp lower bound and gives the upper estimate two thirds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first rows of the lower example in equation (28) extend by zeros to width p, including width three at n = 4.",
+      "clause": "sharp-lower-endpoint",
+      "conclusion": "The witness has curvature equal to negative one half. The universal lower inequality then makes this the minimum in that dimension.",
+      "definitions": "The witness uses the same real matrix types, orthonormality definition and curvature formula as the universal clause.",
+      "dependencies": "Equation (26) identifies the witness value and orthogonal left multiplication transports the tangent pair between frames.",
+      "hypotheses": "The witness must satisfy both skew equations, both unit equations and the mixed trace equation in the same dimension.",
+      "nonvacuity": "Theorem 10(6) explicitly gives attainment of the lower bound and page 19 explains the one-row specialization and zero padding.",
+      "quantifiers": "The lower existential is inside the quantifier on n, providing a four-block witness separately for each allowed dimension.",
+      "scope_and_credit": "Zimmermann and Stoye prove this lower endpoint in Theorem 10(6). The frozen statement retains it within the full sharp interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint is required at dimension four as well as every greater dimension covered by Conjecture 1.",
+      "clause": "sharp-upper-endpoint",
+      "conclusion": "The witness has curvature equal to positive one half. The universal upper inequality makes it the maximum in the given dimension.",
+      "definitions": "The upper witness uses the same real matrix spaces and equation (26) function as the universal and lower clauses.",
+      "dependencies": "Conjecture 1 supplies the proposed constant and section 3.3 the change of frame. The fixed upstream theorem includes upper attainment in each dimension.",
+      "hypotheses": "The upper witness satisfies the complete orthonormal tangent-block predicate for the induced Euclidean metric.",
+      "nonvacuity": "At a fixed frame the nonempty admissible block-pair space is compact by the closed constraints and unit norms. The continuous curvature formula therefore attains a sharp upper bound.",
+      "quantifiers": "The upper existential is also inside the dimension quantifier and supplies its own admissible four-block witness in every allowed dimension.",
+      "scope_and_credit": "Zimmermann and Stoye state the sharp upper bound and page 24 records Nguyen’s shared expectation. The pinned TrureTuring result proves the full block claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1a0505bbae161868babfda0398b4af53f604096294e7cc5329fa9dcd6a3f04c",
+  "repository": "lean4human/L4H-20261209-234602-99B9-ZimmermannStoyeCodimensionOneCurvature",
+  "reviewer_operation": "site-review-04VWVLW0Rpxf4A1iS2bn5skiKku6-6yyV9tmJxX4rWM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the real codimension-one domain with n at least four, the induced Euclidean metric, the skew and orthonormality equations, the four terms of equation (26), the universal two-sided interval and separate attainment at both endpoints. At each fixed dimension the admissible block pairs form a nonempty compact set and curvature is continuous. Orthogonal left multiplication transfers the standard-frame conclusions to any Stiefel frame.",
+  "source_digest": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d",
+  "target_id": "proposition"
+}
