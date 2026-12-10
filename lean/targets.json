@@ -24,6 +24,30 @@
           "value": "这两个最优常数确定了覆盖余维一欧氏 Stiefel 流形全部截面曲率的最小区间。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension four is included with three columns in the bottom row. The n = 3 case belongs to Theorem 10(5). Both endpoint values are included.",
+        "correspondence": {
+          "conclusion": "Both weak inequalities hold for all admissible pairs, with separate witnesses for equality at negative one half and positive one half in each dimension.",
+          "correspondence": "Orthogonal left multiplication takes the standard frame to any other frame by an isometry and transfers the universal bound and the two endpoint witnesses.",
+          "definitions": "The embedded real Stiefel manifold uses the restricted Frobenius inner product. In the standard-frame tangent blocks the Euclidean curvature is given by equation (26).",
+          "hypotheses": "The integer dimension is at least four, p equals n minus one, both upper blocks are skew, and the stacked tangent vectors are Frobenius orthonormal.",
+          "reviewer": "site-review-04VWVLW0Rpxf4A1iS2bn5skiKku6-6yyV9tmJxX4rWM",
+          "scope": "Lean formalizes the real Euclidean block formula with one-row bottom matrices. Section 3.3 supplies the geometric identity and the reduction to the standard frame.",
+          "source_statement": "arXiv:2403.01879v3, section 3.3, page 17, Conjecture 1 immediately after Theorem 10(6), together with equation (26) and the block hypotheses on pages 14 and 15."
+        },
+        "dependencies": "Mathlib.Analysis.Matrix.Normed supplies the matrix norm with the Frobenius scope. Section 3.3 supplies the base-point reduction and equation (26).",
+        "domains": "The target uses natural n under 4 ≤ n, real square upper blocks of size n minus one, one-row real bottom blocks and a real curvature value.",
+        "evidence": {
+          "audit_sha256": "2d8a9c6fa039ff5bbb3741818c7796261d0c1c15dc7091dae9cb388207d3e201",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1a0505bbae161868babfda0398b4af53f604096294e7cc5329fa9dcd6a3f04c"
+        },
+        "nonvacuity": "Two distinct unit bottom coordinate rows with zero top blocks give an admissible pair. The target requires existence at each endpoint in each permitted dimension.",
+        "preparer": "site-publication-cf14cb238377ff3122be99d64270d3cced808216",
+        "reviewer": "site-review-04VWVLW0Rpxf4A1iS2bn5skiKku6-6yyV9tmJxX4rWM",
+        "source_sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d",
+        "target_digest": "9a520c86a82f25fc2940eb53783824fc222007d30bfb8b6350af15e2f039530b"
+      },
       "source": {
         "authors": [
           "Ralf Zimmermann",
@@ -35,7 +59,7 @@
         "revision": "cf14cb238377ff3122be99d64270d3cced808216",
         "sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9a520c86a82f25fc2940eb53783824fc222007d30bfb8b6350af15e2f039530b"
     }
   }

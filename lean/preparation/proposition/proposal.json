@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 4$, let $p=n-1$. On the real Stiefel manifold $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ with the induced Euclidean metric, every orthonormal tangent pair $X,Y$ at any point satisfies",
+      "id": "real-codimension-one-domain",
+      "lean_fragment": "  ∀ (n : ℕ), 4 ≤ n →\n    (∀ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric is induced by the Frobenius inner product $\\langle X,Y\\rangle_F=\\operatorname{tr}(X^\\top Y)$. Left multiplication by orthogonal matrices acts transitively by isometries, so one can compute at $U_0=\\begin{bmatrix}I_p\\\\0\\end{bmatrix}$. Write $X=\\begin{bmatrix}A_1\\\\B_1\\end{bmatrix}$ and $Y=\\begin{bmatrix}A_2\\\\B_2\\end{bmatrix}$ there, with $A_i\\in\\mathbb R^{p\\times p}$, $A_i^\\top=-A_i$, and $B_i\\in\\mathbb R^{1\\times p}$. The orthonormality conditions are\n$$\n\\|A_i\\|_F^2+\\|B_i\\|_F^2=1\\quad(i=1,2),\\qquad\n\\operatorname{tr}(A_1^\\top A_2)+\\operatorname{tr}(B_1^\\top B_2)=0.\n$$",
+      "id": "frobenius-orthonormality",
+      "lean_fragment": "def ZimmermannStoyeStiefel.orthonormalTangentBlocks {p q : ℕ}\n    (A₁ A₂ : Matrix (Fin p) (Fin p) ℝ)\n    (B₁ B₂ : Matrix (Fin q) (Fin p) ℝ) : Prop :=\n  A₁ᵀ = -A₁ ∧ A₂ᵀ = -A₂ ∧\n    ‖A₁‖ ^ 2 + ‖B₁‖ ^ 2 = 1 ∧\n    ‖A₂‖ ^ 2 + ‖B₂‖ ^ 2 = 1 ∧\n    Matrix.trace (A₁ᵀ * A₂) + Matrix.trace (B₁ᵀ * B₂) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $[A_1,A_2]=A_1A_2-A_2A_1$ and $\\|\\cdot\\|_F$ the Frobenius norm, the curvature of the plane spanned by $X,Y$ is given by equation (26).\n$$\n\\begin{aligned}\nK_e^{\\mathrm{St}}(X,Y)\n={}&\\|B_1 A_2-B_2 A_1\\|_F^2\n  +\\tfrac12\\|B_1 B_2^\\top-B_2 B_1^\\top\\|_F^2 \\\\\n &-\\tfrac12\\|B_1^\\top B_2-B_2^\\top B_1\\|_F^2 \\\\\n &+\\tfrac14\\|[A_1,A_2]-(B_2^\\top B_1-B_1^\\top B_2)\\|_F^2 .\n\\end{aligned}\n$$\nBecause $B_1,B_2$ are row matrices, $B_1B_2^\\top-B_2B_1^\\top=0$.",
+      "id": "euclidean-block-curvature",
+      "lean_fragment": "noncomputable def ZimmermannStoyeStiefel.euclideanSectionalCurvature {p q : ℕ}\n    (A₁ A₂ : Matrix (Fin p) (Fin p) ℝ)\n    (B₁ B₂ : Matrix (Fin q) (Fin p) ℝ) : ℝ :=\n  ‖B₁ * A₂ - B₂ * A₁‖ ^ 2 +\n    (1 / 2 : ℝ) * ‖B₁ * B₂ᵀ - B₂ * B₁ᵀ‖ ^ 2 -\n    (1 / 2 : ℝ) * ‖B₁ᵀ * B₂ - B₂ᵀ * B₁‖ ^ 2 +\n    (1 / 4 : ℝ) * ‖(A₁ * A₂ - A₂ * A₁) - (B₂ᵀ * B₁ - B₁ᵀ * B₂)‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 4$, let $p=n-1$. On the real Stiefel manifold $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ with the induced Euclidean metric, every orthonormal tangent pair $X,Y$ at any point satisfies\n$$\n-\\tfrac12\\le K_e^{\\mathrm{St}}(X,Y)\\le\\tfrac12.\n$$",
+      "id": "universal-curvature-bounds",
+      "lean_fragment": "  ∀ (n : ℕ), 4 ≤ n →\n    (∀ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ →\n        (- (1 / 2 : ℝ) ≤ euclideanSectionalCurvature A₁ A₂ B₁ B₂ ∧\n          euclideanSectionalCurvature A₁ A₂ B₁ B₂ ≤ (1 / 2 : ℝ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both bounds are sharp in each dimension $n$. There is an orthonormal tangent pair attaining $-\\tfrac12$ and one attaining $\\tfrac12$.",
+      "id": "sharp-lower-endpoint",
+      "lean_fragment": "    (∃ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ ∧\n        euclideanSectionalCurvature A₁ A₂ B₁ B₂ = - (1 / 2 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both bounds are sharp in each dimension $n$. There is an orthonormal tangent pair attaining $-\\tfrac12$ and one attaining $\\tfrac12$.",
+      "id": "sharp-upper-endpoint",
+      "lean_fragment": "    (∃ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ ∧\n        euclideanSectionalCurvature A₁ A₂ B₁ B₂ = (1 / 2 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf14cb238377ff3122be99d64270d3cced808216",
+  "reading": {
+    "en": {
+      "contribution": "The proposition uses real tangent blocks at the standard frame. It requires the two inequalities for every admissible pair and separate witnesses attaining both endpoints in every allowed dimension.",
+      "credit": "Ralf Zimmermann and Jakob Stoye state Conjecture 1 and prove the sharp lower bound. Their summary credits Nguyen with the same expected upper bound. Sirui Lu and TNLean contributors supply the fixed complete block formalization.",
+      "motivation": "The two constants specify the smallest closed interval containing the Euclidean sectional curvatures in the remaining codimension-one case of the preprint.",
+      "statement": "For every integer $n\\ge 4$, let $p=n-1$. On the real Stiefel manifold $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ with the induced Euclidean metric, every orthonormal tangent pair $X,Y$ at any point satisfies\n$$\n-\\tfrac12\\le K_e^{\\mathrm{St}}(X,Y)\\le\\tfrac12.\n$$\nBoth bounds are sharp in each dimension $n$. There is an orthonormal tangent pair attaining $-\\tfrac12$ and one attaining $\\tfrac12$.",
+      "title": "Zimmermann–Stoye Conjecture 1 on Euclidean sectional curvature of codimension-one Stiefel manifolds"
+    },
+    "zh": {
+      "contribution": "Lean 用标准基点处的实切向量分块陈述命题，要求每个允许维数的所有正交归一切向量对满足双侧界，并分别存在达到两个端点的见证。",
+      "credit": "Ralf Zimmermann 与 Jakob Stoye 提出猜想 1，并在定理 10 第 6 项证明下界最优。结语记录 Nguyen 对上界的同一预期。固定提交中的完整分块形式化归功于 Sirui Lu 与 TNLean 贡献者。",
+      "motivation": "猜想确定余维一实 Stiefel 流形在诱导欧氏度量下的最优曲率区间，补足预印本尚未确定的最优上界。",
+      "statement": "对每个整数 $n\\ge 4$，令 $p=n-1$。在赋予诱导欧氏度量的实 Stiefel 流形 $\\operatorname{St}(n,p)=\\{U\\in\\mathbb R^{n\\times p}:U^\\top U=I_p\\}$ 上，任一点的任意一对正交归一切向量 $X,Y$ 都满足\n$$\n-\\tfrac12\\le K_e^{\\mathrm{St}}(X,Y)\\le\\tfrac12.\n$$\n对每个这样的 $n$，两个界都是最优的，且分别存在一对正交归一切向量使截面曲率取到 $-\\tfrac12$ 和 $\\tfrac12$。",
+      "title": "Zimmermann–Stoye 猜想 1：余维一 Stiefel 流形的欧氏截面曲率"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234602-99B9-ZimmermannStoyeCodimensionOneCurvature",
+  "review_scope": {
+    "boundary_cases": "Dimension four is included with three columns in the bottom row. The n = 3 case belongs to Theorem 10(5). Both endpoint values are included.",
+    "correspondence": {
+      "conclusion": "Both weak inequalities hold for all admissible pairs, with separate witnesses for equality at negative one half and positive one half in each dimension.",
+      "correspondence": "Orthogonal left multiplication takes the standard frame to any other frame by an isometry and transfers the universal bound and the two endpoint witnesses.",
+      "definitions": "The embedded real Stiefel manifold uses the restricted Frobenius inner product. In the standard-frame tangent blocks the Euclidean curvature is given by equation (26).",
+      "hypotheses": "The integer dimension is at least four, p equals n minus one, both upper blocks are skew, and the stacked tangent vectors are Frobenius orthonormal.",
+      "reviewer": "site-review-04VWVLW0Rpxf4A1iS2bn5skiKku6-6yyV9tmJxX4rWM",
+      "scope": "Lean formalizes the real Euclidean block formula with one-row bottom matrices. Section 3.3 supplies the geometric identity and the reduction to the standard frame.",
+      "source_statement": "arXiv:2403.01879v3, section 3.3, page 17, Conjecture 1 immediately after Theorem 10(6), together with equation (26) and the block hypotheses on pages 14 and 15."
+    },
+    "dependencies": "Mathlib.Analysis.Matrix.Normed supplies the matrix norm with the Frobenius scope. Section 3.3 supplies the base-point reduction and equation (26).",
+    "domains": "The target uses natural n under 4 ≤ n, real square upper blocks of size n minus one, one-row real bottom blocks and a real curvature value.",
+    "nonvacuity": "Two distinct unit bottom coordinate rows with zero top blocks give an admissible pair. The target requires existence at each endpoint in each permitted dimension.",
+    "preparer": "site-publication-cf14cb238377ff3122be99d64270d3cced808216",
+    "reviewer": "site-review-04VWVLW0Rpxf4A1iS2bn5skiKku6-6yyV9tmJxX4rWM",
+    "source_sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d",
+    "target_digest": "9a520c86a82f25fc2940eb53783824fc222007d30bfb8b6350af15e2f039530b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Zimmermann",
+      "Jakob Stoye"
+    ],
+    "locator": "§3.3, p. 17, Conjecture 1 immediately after Theorem 10(6).",
+    "path": "README.md",
+    "prior_credit": "Theorem 10(6) gives the sharp lower bound and the upper estimate 2/3. Section 5 records that Nguyen also expected the sharp upper bound 1/2. The fixed TrureTuring theorem proves the full tangent-block claim, including both endpoints in every stated dimension.",
+    "revision": "cf14cb238377ff3122be99d64270d3cced808216",
+    "sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d"
+  },
+  "source_digest": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d",
+  "sources": {
+    "README.md": {
+      "sha256": "22e8791bacc9d01821110a81ff95a440906f0a6fb320f660b24b489178a9ac2d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Normed\n\n/- Copyright (c) 2026 Sirui Lu and TNLean contributors.\n   SPDX-License-Identifier: Apache-2.0\n   Definitions adapted from TrureTuring commit b253d330cf4d798996da941c53ba792e34f46e40. -/\n\nopen Matrix\nopen scoped Matrix.Norms.Frobenius\n\n/-- Skew upper blocks and the Frobenius orthonormality equations of §3.3. -/\ndef ZimmermannStoyeStiefel.orthonormalTangentBlocks {p q : ℕ}\n    (A₁ A₂ : Matrix (Fin p) (Fin p) ℝ)\n    (B₁ B₂ : Matrix (Fin q) (Fin p) ℝ) : Prop :=\n  A₁ᵀ = -A₁ ∧ A₂ᵀ = -A₂ ∧\n    ‖A₁‖ ^ 2 + ‖B₁‖ ^ 2 = 1 ∧\n    ‖A₂‖ ^ 2 + ‖B₂‖ ^ 2 = 1 ∧\n    Matrix.trace (A₁ᵀ * A₂) + Matrix.trace (B₁ᵀ * B₂) = 0\n\n/-- Euclidean sectional curvature in the tangent-block coordinates of equation (26). -/\nnoncomputable def ZimmermannStoyeStiefel.euclideanSectionalCurvature {p q : ℕ}\n    (A₁ A₂ : Matrix (Fin p) (Fin p) ℝ)\n    (B₁ B₂ : Matrix (Fin q) (Fin p) ℝ) : ℝ :=\n  ‖B₁ * A₂ - B₂ * A₁‖ ^ 2 +\n    (1 / 2 : ℝ) * ‖B₁ * B₂ᵀ - B₂ * B₁ᵀ‖ ^ 2 -\n    (1 / 2 : ℝ) * ‖B₁ᵀ * B₂ - B₂ᵀ * B₁‖ ^ 2 +\n    (1 / 4 : ℝ) * ‖(A₁ * A₂ - A₂ * A₁) - (B₂ᵀ * B₁ - B₁ᵀ * B₂)‖ ^ 2\n\nopen ZimmermannStoyeStiefel\n\n/-- Conjecture 1 of arXiv:2403.01879v3, including attainment in every dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n →\n    (∀ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ →\n        (- (1 / 2 : ℝ) ≤ euclideanSectionalCurvature A₁ A₂ B₁ B₂ ∧\n          euclideanSectionalCurvature A₁ A₂ B₁ B₂ ≤ (1 / 2 : ℝ))) ∧\n    (∃ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ ∧\n        euclideanSectionalCurvature A₁ A₂ B₁ B₂ = - (1 / 2 : ℝ)) ∧\n    (∃ (A₁ A₂ : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ)\n        (B₁ B₂ : Matrix (Fin 1) (Fin (n - 1)) ℝ),\n      orthonormalTangentBlocks A₁ A₂ B₁ B₂ ∧\n        euclideanSectionalCurvature A₁ A₂ B₁ B₂ = (1 / 2 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "9a520c86a82f25fc2940eb53783824fc222007d30bfb8b6350af15e2f039530b"
+  },
+  "target_id": "proposition"
+}
